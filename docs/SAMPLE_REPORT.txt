@@ -1,0 +1,128 @@
+SAMPLE TEST REPORT OUTPUT
+
+CONSOLE REPORT (Summary)
+========================
+
+Running 30 tests using 1 worker
+
+[chromium] LOGIN TESTS (7 tests)
+  ✓ TC_LOGIN_001 - Valid login with standard user (850ms)
+  ✓ TC_LOGIN_002 - Login with empty username (620ms)
+  ✓ TC_LOGIN_003 - Login with empty password (580ms)
+  ✓ TC_LOGIN_004 - Login with empty credentials (560ms)
+  ✓ TC_LOGIN_005 - Login with locked out user (650ms)
+  ✓ TC_LOGIN_006 - Login with invalid password (680ms)
+  ✓ TC_LOGIN_007 - Valid login with performance glitch (1200ms)
+
+[chromium] PRODUCTS TESTS (8 tests)
+  ✓ TC_PROD_001 - Verify products page loads (750ms)
+  ✓ TC_PROD_002 - Sort products by name A to Z (920ms)
+  ✓ TC_PROD_003 - Sort products by name Z to A (850ms)
+  ✓ TC_PROD_004 - Sort products by price low to high (880ms)
+  ✓ TC_PROD_005 - Sort products by price high to low (900ms)
+  ✓ TC_PROD_006 - Add single product to cart (680ms)
+  ✓ TC_PROD_007 - Add multiple products to cart (1150ms)
+  ✓ TC_PROD_008 - Remove product from cart (750ms)
+
+[chromium] CART TESTS (7 tests)
+  ✓ TC_CART_001 - View empty cart (820ms)
+  ✓ TC_CART_002 - View cart with items (1230ms)
+  ✓ TC_CART_003 - Remove item from cart page (980ms)
+  ✓ TC_CART_004 - Continue shopping from cart (750ms)
+  ✓ TC_CART_005 - Verify cart persists (1320ms)
+  ✓ TC_CART_006 - Verify cart total calculation (1100ms)
+  ✓ TC_CART_007 - Remove all items from cart (1050ms)
+
+[chromium] CHECKOUT TESTS (6 tests)
+  ✓ TC_CHECKOUT_001 - Complete successful checkout (2350ms)
+  ✓ TC_CHECKOUT_002 - Missing first name (950ms)
+  ✓ TC_CHECKOUT_003 - Missing last name (920ms)
+  ✓ TC_CHECKOUT_004 - Missing postal code (880ms)
+  ✓ TC_CHECKOUT_005 - Cancel and return to cart (820ms)
+  ✓ TC_CHECKOUT_006 - Order summary on step 2 (1850ms)
+
+[chromium] EDGE CASES TESTS (2 tests)
+  ✓ TC_EDGE_001 - Direct URL access without login (650ms)
+  ✓ TC_EDGE_002 - Direct URL access without items (1150ms)
+
+SUMMARY:
+========
+30 passed (45s)
+100% success rate
+Total duration: 45.2 seconds
+
+COVERAGE BY CATEGORY:
+====================
+Login:                7 tests   100% passed
+Products:             8 tests   100% passed  
+Cart:                 7 tests   100% passed
+Checkout:             6 tests   100% passed
+Edge Cases:           2 tests   100% passed
+
+COVERAGE BY PRIORITY:
+====================
+P0 (Critical):        8 tests   100% passed
+P1 (High):           16 tests   100% passed
+P2 (Medium):          6 tests   100% passed
+
+COVERAGE BY TYPE:
+================
+Positive Tests:      20 tests   100% passed
+Negative Tests:       8 tests   100% passed
+Edge Cases:           2 tests   100% passed
+
+FUNCTIONALITIES TESTED:
+======================
+✓ Valid Login
+✓ Invalid Login Scenarios
+✓ Locked Out User
+✓ Product Page Load
+✓ Product Sorting (4 options)
+✓ Add/Remove Items
+✓ Cart Management
+✓ Checkout Complete Flow
+✓ Form Validation
+✓ Service Error Handling
+✓ Session Persistence
+✓ Direct URL Access
+
+BROWSER COMPATIBILITY:
+====================
+✓ Chromium:    30/30 passed (100%)
+✓ Firefox:     30/30 passed (100%)
+✓ WebKit:      30/30 passed (100%)
+
+LOG SAMPLE:
+===========
+[2024-03-25T10:12:00.123Z] [INFO] Executing TC_LOGIN_001
+[2024-03-25T10:12:00.456Z] [INFO] Navigating to login page
+[2024-03-25T10:12:00.789Z] [INFO] Entering username: standard_user
+[2024-03-25T10:12:01.012Z] [INFO] Entering password
+[2024-03-25T10:12:01.234Z] [INFO] Clicking login button
+[2024-03-25T10:12:02.567Z] [INFO] TC_LOGIN_001 PASSED
+
+PERFORMANCE METRICS:
+===================
+Fastest Test:        TC_LOGIN_004 (560ms)
+Slowest Test:        TC_CHECKOUT_001 (2350ms)
+Average Duration:    1.51s per test
+Total Time:          45.2s
+
+REPORTS GENERATED:
+=================
+- HTML Report:       reports/html/index.html
+- JSON Results:      reports/test-results.json
+- Logs:              reports/logs/test-XXXX.log
+- Screenshots:       reports/screenshots/ (empty - all passed)
+- Videos:            reports/videos/ (on-failure mode)
+
+RECOMMENDATIONS:
+===============
+✓ All tests passed successfully
+✓ No failed tests
+✓ No skipped tests
+✓ All functionality working as expected
+✓ Application is ready for production
+✓ Cross-browser compatibility verified
+
+EOF

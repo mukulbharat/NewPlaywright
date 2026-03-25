@@ -1,0 +1,30 @@
+{
+  "name": "saucedemo-automation-framework",
+  "version": "1.0.0",
+  "description": "End-to-End Automation Framework for SauceDemo using Playwright",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "test:login": "playwright test tests/specs/login.spec.js",
+    "test:products": "playwright test tests/specs/products.spec.js",
+    "test:cart": "playwright test tests/specs/cart.spec.js",
+    "test:checkout": "playwright test tests/specs/checkout.spec.js",
+    "test:edge": "playwright test tests/specs/edgeCases.spec.js",
+    "test:report": "playwright show-report",
+    "test:all": "playwright test --reporter=html,console"
+  },
+  "keywords": [
+    "playwright",
+    "automation",
+    "testing",
+    "e2e",
+    "saucedemo"
+  ],
+  "author": "QA Automation",
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.40.0"
+  }
+}
