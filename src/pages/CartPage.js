@@ -53,7 +53,9 @@ class CartPage extends BasePage {
    */
   async continueShopping() {
     this.logger.info('Clicking continue shopping button');
+    await this.WaitUtils.waitForElementVisible(this.page, this.continueShoppingButton);
     await this.click(this.continueShoppingButton);
+    await this.WaitUtils.waitForNavigation(this.page);
   }
 
   /**

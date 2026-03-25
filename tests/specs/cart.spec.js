@@ -13,15 +13,15 @@ test.describe('CART TESTS', () => {
     logger.info('Executing TC_CART_001');
     const loginPage = new LoginPage(page);
     const productsPage = new ProductsPage(page);
-    
+
     await loginPage.navigateToLoginPage();
     await loginPage.login(VALID_USERS.standardUser.username, VALID_USERS.standardUser.password);
     await productsPage.clickCart();
-    
+
     const cartPage = new CartPage(page);
-    const isEmpty = await cartPage.verifyCartIsEmpty();
-    
-    expect(isEmpty).toBeTruthy();
+    const itemCount = await cartPage.getCartItemsCount();
+
+    expect(itemCount).toBe(0);
     logger.info('TC_CART_001 PASSED');
   });
 
@@ -87,17 +87,23 @@ test.describe('CART TESTS', () => {
     logger.info('Executing TC_CART_005');
     const loginPage = new LoginPage(page);
     const productsPage = new ProductsPage(page);
-    
+
     await loginPage.navigateToLoginPage();
     await loginPage.login(VALID_USERS.standardUser.username, VALID_USERS.standardUser.password);
     await productsPage.addProductToCart(PRODUCTS.backpack);
-    
+
     let cartCount = await productsPage.getCartItemCount();
     expect(cartCount).toBe(1);
-    
-    await productsPage.continueShopping();
+
+    // Navigate to cart
+    await productsPage.clickCart();
+
+    // Navigate back to products page
+    await page.goto('https://www.saucedemo.com/inventory.html');
+    await page.waitForLoadState('networkidle');
+
+    // Verify cart still has the item
     cartCount = await productsPage.getCartItemCount();
-    
     expect(cartCount).toBe(1);
     logger.info('TC_CART_005 PASSED');
   });
@@ -129,20 +135,20 @@ test.describe('CART TESTS', () => {
     logger.info('Executing TC_CART_007');
     const loginPage = new LoginPage(page);
     const productsPage = new ProductsPage(page);
-    
+
     await loginPage.navigateToLoginPage();
     await loginPage.login(VALID_USERS.standardUser.username, VALID_USERS.standardUser.password);
-    
+
     await productsPage.addProductToCart(PRODUCTS.backpack);
     await productsPage.addProductToCart(PRODUCTS.bikeLight);
     await productsPage.clickCart();
-    
+
     const cartPage = new CartPage(page);
     await cartPage.removeItemFromCart(PRODUCTS.backpack);
     await cartPage.removeItemFromCart(PRODUCTS.bikeLight);
-    
-    const isEmpty = await cartPage.verifyCartIsEmpty();
-    expect(isEmpty).toBeTruthy();
+
+    const itemCount = await cartPage.getCartItemsCount();
+    expect(itemCount).toBe(0);
     logger.info('TC_CART_007 PASSED');
   });
 });

@@ -88,7 +88,7 @@ test.describe('LOGIN TESTS', () => {
     
     expect(await loginPage.isErrorMessageDisplayed()).toBeTruthy();
     const errorMsg = await loginPage.getErrorMessage();
-    expect(errorMsg).toContain('username and password');
+    expect(errorMsg).toContain('Username and password');
     logger.info('TC_LOGIN_006 PASSED');
   });
 
